@@ -1,28 +1,70 @@
 // src/components/Footer.jsx
 import React from "react";
 import { Link } from "react-router-dom";
-import { Mail, Phone, MapPin } from "lucide-react";
+import { Mail, Phone, MapPin, Linkedin } from "lucide-react";
 import logo from "@/assets/images/wellness-logo.png";
+
+// Official X logo SVG (brand-accurate)
+const XIcon = ({ size = 18, className = "" }) => (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    viewBox="0 0 24 24"
+    width={size}
+    height={size}
+    fill="currentColor"
+    className={className}
+  >
+    <path d="M23.77 2.23a.75.75 0 0 0-1.06 0L13 11.94 1.29.23a.75.75 0 0 0-1.06 1.06l11.72 11.71L.23 24a.75.75 0 0 0 1.06 1.06l11.72-11.72 11.72 11.72a.75.75 0 0 0 1.06-1.06L13.06 13 23.77 2.23z"/>
+  </svg>
+);
 
 export default function Footer() {
   const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   return (
-    <footer className="bg-gray-900 text-gray-300 pt-16 pb-8">
+    <footer id="contact" className="bg-gray-900 text-gray-300 pt-16 pb-8">
       <div className="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-4 gap-12">
 
         {/* OSYWIN Brand Section */}
         <div>
           <div className="flex items-center gap-3 mb-4">
             <img src={logo} alt="OSYWIN Logo" className="h-12 w-auto" />
-            <span className="text-2xl font-bold text-white">OSYWIN Healthcare Services Limited</span>
+            <span className="text-2xl font-bold text-white">
+              OSYWIN Healthcare Services Limited
+            </span>
           </div>
-          <p className="text-gray-400 leading-relaxed">
+
+          <p className="text-gray-400 leading-relaxed mb-6">
             A unified family-centered healthcare system providing psychiatric care,
             mental health services, addiction recovery, and whole-person wellness.
           </p>
+
+          {/* Social Media Buttons */}
+          <div className="flex items-center gap-4">
+            {/* X Button */}
+            <a
+              href="https://x.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-10 h-10 flex items-center justify-center rounded-full bg-gray-800 hover:bg-black hover:scale-110 transition-all duration-300 shadow-md"
+              aria-label="OSYWIN on X"
+            >
+              <XIcon className="text-white" />
+            </a>
+
+            {/* LinkedIn Button */}
+            <a
+              href="https://www.linkedin.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-10 h-10 flex items-center justify-center rounded-full bg-gray-800 hover:bg-blue-700 hover:scale-110 transition-all duration-300 shadow-md"
+              aria-label="OSYWIN on LinkedIn"
+            >
+              <Linkedin size={18} className="text-white" />
+            </a>
+          </div>
         </div>
 
         {/* WINN Psychiatry Section */}
@@ -69,14 +111,20 @@ export default function Footer() {
 
           <div className="flex items-start gap-3 mb-3">
             <Mail size={18} className="text-blue-400 mt-1" />
-            <a href="mailto:osita.ogbunamiri@osywin.com" className="text-gray-400 hover:text-blue-400 transition">
+            <a
+              href="mailto:osita.ogbunamiri@osywin.com"
+              className="text-gray-400 hover:text-blue-400 transition"
+            >
               osita.ogbunamiri@osywin.com
             </a>
           </div>
 
           <div className="flex items-start gap-3 mb-3">
             <Mail size={18} className="text-blue-400 mt-1" />
-            <a href="mailto:winifred.ogbunamiri@osywin.com" className="text-gray-400 hover:text-blue-400 transition">
+            <a
+              href="mailto:winifred.ogbunamiri@osywin.com"
+              className="text-gray-400 hover:text-blue-400 transition"
+            >
               winifred.ogbunamiri@osywin.com
             </a>
           </div>
@@ -102,9 +150,13 @@ export default function Footer() {
             About
           </Link>
           <span className="text-gray-500">|</span>
-          <a href="/programs" className="hover:text-white transition">
+          <Link
+            to="/programs"
+            onClick={scrollToTop}
+            className="hover:text-white transition"
+          >
             Programs
-          </a>
+          </Link>
         </div>
       </div>
 
